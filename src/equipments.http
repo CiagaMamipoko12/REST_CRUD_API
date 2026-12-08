@@ -1,0 +1,62 @@
+
+### GET รายการอุปกรณ์ทั้งหมด
+GET http://localhost:3000/v1/equipments
+
+### GET แบ่งหน้า
+GET http://localhost:3000/v1/equipments?page=1&limit=5
+
+### GET กรอง type และ status พร้อมกัน
+GET http://localhost:3000/v1/equipments?type=camera&status=available
+
+### GET ค้นหาอุปกรณ์
+GET http://localhost:3000/v1/equipments/search?q=camera
+
+### GET ค้นหาตาม ID
+GET http://localhost:3000/v1/equipments/1
+
+### POST เพิ่มอุปกรณ์
+POST http://localhost:3000/v1/equipments
+Content-Type: application/json
+
+{
+  "name": "Test Camera",
+  "type": "camera",
+  "status": "available",
+  "pricePerDay": 500,
+  "year": 2568
+}
+
+### PATCH แก้ไขอุปกรณ์
+PATCH http://localhost:3000/v1/equipments/1
+Content-Type: application/json
+
+{
+  "status": "borrowed"
+}
+
+### DELETE ลบอุปกรณ์
+DELETE http://localhost:3000/v1/equipments/1
+
+### TEST ข้อมูลผิดพลาด 1: type ไม่ถูกต้อง
+POST http://localhost:3000/v1/equipments
+Content-Type: application/json
+
+{
+  "name": "Test",
+  "type": "tablet",
+  "status": "available",
+  "pricePerDay": 500,
+  "year": 2568
+}
+
+### TEST ข้อมูลผิดพลาด 2: status ไม่ถูกต้อง
+POST http://localhost:3000/v1/equipments
+Content-Type: application/json
+
+{
+  "name": "Test",
+  "type": "camera",
+  "status": "lost",
+  "pricePerDay": 500,
+  "year": 2568
+}

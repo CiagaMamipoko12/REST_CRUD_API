@@ -1,0 +1,77 @@
+
+### GET รายการอาหารทั้งหมด
+GET http://localhost:3000/v1/menus
+
+### GET แบ่งหน้า
+GET http://localhost:3000/v1/menus?page=1&limit=5
+
+### GET กรองตามร้าน
+GET http://localhost:3000/v1/menus?shop=ร้านป้าแดง
+
+### GET กรองตามราคาสูงสุด
+GET http://localhost:3000/v1/menus?maxPrice=50
+
+### GET กรองร้านและราคาพร้อมกัน
+GET http://localhost:3000/v1/menus?shop=ร้านป้าแดง&maxPrice=50
+
+### GET ค้นหาชื่ออาหาร
+GET http://localhost:3000/v1/menus/search?q=ข้าว
+
+### GET ค้นหาชื่อร้าน
+GET http://localhost:3000/v1/menus/search?q=ร้านเครื่องดื่ม
+
+### GET ค้นหาตาม ID
+GET http://localhost:3000/v1/menus/1
+
+### POST เพิ่มรายการอาหาร
+POST http://localhost:3000/v1/menus
+Content-Type: application/json
+
+{
+  "name": "ข้าวไข่เจียว",
+  "shop": "ร้านป้าแดง",
+  "category": "rice",
+  "price": 35,
+  "spicyLevel": 0
+}
+
+### PATCH แก้ไขรายการอาหาร
+PATCH http://localhost:3000/v1/menus/1
+Content-Type: application/json
+
+{
+  "price": 60
+}
+
+### DELETE ลบรายการอาหาร
+DELETE http://localhost:3000/v1/menus/1
+
+### TEST ข้อมูลผิดพลาด 1: category ไม่ถูกต้อง
+POST http://localhost:3000/v1/menus
+Content-Type: application/json
+
+{
+  "name": "ทดสอบ",
+  "shop": "ร้านทดสอบ",
+  "category": "pizza",
+  "price": 50,
+  "spicyLevel": 2
+}
+
+### TEST ข้อมูลผิดพลาด 2: price ติดลบ
+POST http://localhost:3000/v1/menus
+Content-Type: application/json
+
+{
+  "name": "ทดสอบ",
+  "shop": "ร้านทดสอบ",
+  "category": "rice",
+  "price": -10,
+  "spicyLevel": 2
+}
+
+### TEST ข้อมูลผิดพลาด 3: maxPrice ไม่ใช่จำนวนเต็ม
+GET http://localhost:3000/v1/menus?maxPrice=10.5
+
+### TEST ข้อมูลผิดพลาด 4: maxPrice ติดลบ
+GET http://localhost:3000/v1/menus?maxPrice=-1
