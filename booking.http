@@ -1,0 +1,127 @@
+
+### 1. GET แสดงรายการจองทั้งหมด
+GET http://localhost:3000/v1/bookings
+
+
+### 2. GET กรองตามห้อง R301
+GET http://localhost:3000/v1/bookings?room=R301
+
+
+### 3. GET กรองตามวันที่
+GET http://localhost:3000/v1/bookings?date=2026-12-09
+
+
+### 4. GET กรองห้องและวันที่พร้อมกัน
+GET http://localhost:3000/v1/bookings?room=R301&date=2026-12-09
+
+
+### 5. GET ค้นหาชื่อผู้จอง
+GET http://localhost:3000/v1/bookings/search?q=Golf
+
+
+### 6. GET ค้นหาโดยไม่แยกตัวพิมพ์ใหญ่และเล็ก
+GET http://localhost:3000/v1/bookings/search?q=golf
+
+
+### 7. POST เพิ่มข้อมูลการจอง
+POST http://localhost:3000/v1/bookings
+Content-Type: application/json
+
+{
+    "room": "R301",
+    "bookedBy": "Golf",
+    "date": "2026-12-09",
+    "startHour": 9,
+    "hours": 2
+}
+
+
+### 8. POST ห้องไม่ถูกต้อง
+POST http://localhost:3000/v1/bookings
+Content-Type: application/json
+
+{
+    "room": "R501",
+    "bookedBy": "Golf",
+    "date": "2026-12-09",
+    "startHour": 9,
+    "hours": 2
+}
+
+
+### 9. POST วันที่ผิดรูปแบบ
+POST http://localhost:3000/v1/bookings
+Content-Type: application/json
+
+{
+    "room": "R301",
+    "bookedBy": "Golf",
+    "date": "09-12-2026",
+    "startHour": 9,
+    "hours": 2
+}
+
+
+### 10. POST วันที่ไม่มีจริง
+POST http://localhost:3000/v1/bookings
+Content-Type: application/json
+
+{
+    "room": "R301",
+    "bookedBy": "Golf",
+    "date": "2026-02-31",
+    "startHour": 9,
+    "hours": 2
+}
+
+
+### 11. POST เวลาเริ่มต่ำกว่า 8
+POST http://localhost:3000/v1/bookings
+Content-Type: application/json
+
+{
+    "room": "R301",
+    "bookedBy": "Golf",
+    "date": "2026-12-09",
+    "startHour": 7,
+    "hours": 2
+}
+
+
+### 12. POST เวลาเริ่มเกิน 18
+POST http://localhost:3000/v1/bookings
+Content-Type: application/json
+
+{
+    "room": "R301",
+    "bookedBy": "Golf",
+    "date": "2026-12-09",
+    "startHour": 19,
+    "hours": 2
+}
+
+
+### 13. POST จำนวนชั่วโมงไม่ถูกต้อง
+POST http://localhost:3000/v1/bookings
+Content-Type: application/json
+
+{
+    "room": "R301",
+    "bookedBy": "Golf",
+    "date": "2026-12-09",
+    "startHour": 9,
+    "hours": 5
+}
+
+
+### 14. POST เวลาสิ้นสุดเกิน 20:00
+POST http://localhost:3000/v1/bookings
+Content-Type: application/json
+
+{
+    "room": "R301",
+    "bookedBy": "Golf",
+    "date": "2026-12-09",
+    "startHour": 18,
+    "hours": 4
+}
